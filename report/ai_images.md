@@ -1,7 +1,28 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ:
-- Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
-- Lỗi thường gặp ở ảnh AI:
-- So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+- **Model / công cụ:**
+  - `gemini-3.1-flash-image` (12 ảnh: `g1_01.png`, `g2_01.png`–`g2_03.png`, `g3_01.png`–`g3_04.png`, `g4_01.png`–`g4_03.png`, `g5_01.png`, độ phân giải `1376×768`).
+  - `stable-diffusion-v1-5/stable-diffusion-v1-5` trên Google Colab T4 GPU (8 ảnh: `g1_02.png`–`g1_04.png`, `g2_04.png`, `g4_04.png`, `g5_02.png`–`g5_04.png`, độ phân giải `768×432`, tuân thủ giấy phép CreativeML OpenRAIL-M).
+- **Prompt (ghi các prompt đã dùng):**
+  - **G1 (Trẻ em xuất hiện từ sau xe buýt đang đỗ — 4 ảnh):**
+    - `g1_01.png`: Wide-angle 16:9 daytime car dashcam view on a Vietnamese residential street, parked green-and-white city bus on the right curb, schoolchild with a backpack stepping out into the road from behind the bus, realistic Vietnamese storefronts and overhead wires.
+    - `g1_02.png`–`g1_04.png`: `dashcam photo, Vietnamese residential street, child stepping out from behind a parked bus`
+  - **G2 (Đêm mưa, người băng qua đường — 4 ảnh):**
+    - `g2_01.png`–`g2_03.png`: Wide-angle 16:9 car dashcam perspective on a Hanoi street at night in heavy rain, rain-streaked windshield, pedestrians in rain ponchos and umbrellas crossing zebra crosswalk, wet asphalt reflections, buses, cars, and motorbikes.
+    - `g2_04.png`: `dashcam photo, Hanoi street at night, heavy rain, pedestrian crossing, wet road reflections`
+  - **G3 (Ngõ hẹp ban ngày, nhiều người và xe đỗ — 4 ảnh):**
+    - `g3_01.png`–`g3_04.png`: Wide-angle 16:9 daytime car dashcam POV in a narrow Vietnamese alley (Hanoi / HCMC style), parked cars on the curb, pedestrians walking, oncoming motorbike riders, local shopfronts and tangled overhead wires.
+  - **G4 (Sương mù hoặc ngược sáng — 4 ảnh):**
+    - `g4_01.png`–`g4_03.png`: Wide-angle 16:9 car dashcam perspective on a Vietnamese road in dense morning fog (`g4_01`, `g4_02`) or strong low-sun backlight glare (`g4_03`), with a bus and cars ahead and a pedestrian on the roadside/crosswalk.
+    - `g4_04.png`: `dashcam photo, Vietnamese road in dense fog, bus and cars ahead, person on roadside`
+  - **G5 (Giờ tan tầm đông đúc — 4 ảnh):**
+    - `g5_01.png`: Wide-angle 16:9 car dashcam view at a crowded Vietnamese city intersection during late-afternoon rush hour, multiple green city buses, taxis, cars, dense motorbike traffic, and pedestrians crossing.
+    - `g5_02.png`–`g5_04.png`: `dashcam photo, crowded Vietnamese city street at rush hour, buses, cars, pedestrians`
+- **Số ảnh sinh ra:** 20 | **Số ảnh giữ lại:** 20 | **Số ảnh đã loại:** 0 (12 ảnh từ `gemini-3.1-flash-image` đạt chất lượng tốt; 8 ảnh từ `stable-diffusion-v1-5` giữ lại để đủ 20 ảnh và ≥ 4 ảnh/nhóm nhưng có nhiều lỗi tạo hình hơn).
+- **Lỗi thường gặp ở ảnh AI:**
+  - **Sai/lặp chữ trên biển hiệu, biển số và bảng LED (`gemini-3.1-flash-image`):** Biển số lặp khuôn mẫu `123.45` (`51H-12345`, `29B-123.45`, `37B-123.45`, `518-123.45`), lỗi chính tả tiếng Việt (`BUYÍT` ở `g5_01`, `HÀ MỌI` ở `g4_02`), hoặc biển `NHÀ THUỐC` lặp 3 nhà liền kề (`g2_02`).
+  - **Biến dạng xe/người và lệch góc nhìn ở model nhẹ (`stable-diffusion-v1-5`):** Một số ảnh bị lệch khỏi góc nhìn dashcam sang góc nhìn từ trên cao (`g5_02`–`g5_04`) hoặc quá mờ bokeh (`g2_04`); xe và người đi xe máy bị bóp méo/chảy hình (`g1_04`, `g5_03`), hoặc thiếu đối tượng yêu cầu trong prompt (`g1_04` thiếu xe buýt, `g4_04` thiếu xe buýt/ô tô phía trước).
+  - **Chi tiết ngữ nghĩa nhỏ và timestamp giả:** Một số ảnh thêm timestamp dashcam giả (`g2_02`, `g3_01`, `g3_02`, `g5_01`), người đi bộ đứng sát mép vạch sang đường vẫn đội mũ bảo hiểm (`g4_01`) hoặc chồng nhẹ lên góc xe đỗ (`g3_03`).
+- **So với ảnh CARLA, ảnh AI hơn gì và kém gì:**
+  - **Hơn CARLA:** Bối cảnh Việt Nam rất chân thực (nhà ống, dây điện chằng chịt, quán tạp hóa/trà đá, xe buýt VinBus/Hanoi, xe máy đông đúc); hiệu ứng thời tiết (vệt mưa trên kính lái, phản chiếu mặt đường đêm, sương mù dày, chói nắng ngược sáng) tự nhiên và đa dạng hơn hẳn; người đi bộ phong phú về độ tuổi, trang phục (học sinh, áo mưa, áo phản quang, nón lá) và tư thế.
+  - **Kém CARLA:** Không có ground-truth nhãn tự động (bounding box, instance mask, visibility) nên phải gán nhãn thủ công; chất lượng phụ thuộc mạnh vào model và prompt (model nhỏ như SD 1.5 dễ sai góc nhìn dashcam hoặc biến dạng vật thể); khó kiểm soát chính xác khoảng cách/vị trí từng vật theo tham số định lượng như mô phỏng.
