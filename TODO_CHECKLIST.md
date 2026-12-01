@@ -30,31 +30,31 @@ Mở [report/carla_review.md](report/carla_review.md) (nên bật Markdown Previ
 
 Sinh **20–30 ảnh** góc nhìn dashcam bối cảnh Việt Nam, chia đủ **5 nhóm** (mỗi nhóm **ít nhất 4 ảnh**):
 
-- [ ] **Nhóm G1 (`g1_01.png`…):** Trẻ em xuất hiện từ sau xe buýt đang đỗ (hiện có 1/4: `g1_01.png`, cần thêm 3 ảnh).
-- [ ] **Nhóm G2 (`g2_01.png`…):** Đêm mưa, người băng qua đường (hiện có 3/4: `g2_01.png`–`g2_03.png`, cần thêm 1 ảnh).
-- [x] **Nhóm G3 (`g3_01.png`…):** Ngõ hẹp ban ngày, nhiều người và xe đỗ (đủ 4/4: `g3_01.png`–`g3_04.png`).
-- [ ] **Nhóm G4 (`g4_01.png`…):** Sương mù hoặc ngược sáng (hiện có 3/4: `g4_01.png`–`g4_03.png`, cần thêm 1 ảnh).
-- [ ] **Nhóm G5 (`g5_01.png`…):** Giờ tan tầm đông đúc (hiện có 1/4: `g5_01.png`, cần thêm 3 ảnh).
-- [ ] Lọc bỏ các ảnh hỏng nặng (người/xe biến dạng, sai góc nhìn dashcam) và **ghi lại tổng số ảnh đã sinh / số ảnh giữ lại**.
-- [ ] Chép toàn bộ ảnh hợp lệ vào thư mục `ai_images/` (tổng số lượng trong khoảng 20–30 ảnh).
-- [ ] Chốt danh sách ảnh cuối cùng trong `ai_images/` **trước khi gán nhãn** (nếu đổi danh sách sau khi gán nhãn sẽ không resume được file XML).
+- [x] **Nhóm G1 (`g1_01.png`…):** Trẻ em xuất hiện từ sau xe buýt đang đỗ (4/4: `g1_01.png`–`g1_04.png`).
+- [x] **Nhóm G2 (`g2_01.png`…):** Đêm mưa, người băng qua đường (4/4: `g2_01.png`–`g2_04.png`).
+- [x] **Nhóm G3 (`g3_01.png`…):** Ngõ hẹp ban ngày, nhiều người và xe đỗ (4/4: `g3_01.png`–`g3_04.png`).
+- [x] **Nhóm G4 (`g4_01.png`…):** Sương mù hoặc ngược sáng (4/4: `g4_01.png`–`g4_04.png`).
+- [x] **Nhóm G5 (`g5_01.png`…):** Giờ tan tầm đông đúc (4/4: `g5_01.png`–`g5_04.png`).
+- [x] Lọc bỏ các ảnh hỏng nặng (người/xe biến dạng, sai góc nhìn dashcam) và **ghi lại tổng số ảnh đã sinh / số ảnh giữ lại** (20 sinh / 20 giữ / 0 loại).
+- [x] Chép toàn bộ ảnh hợp lệ vào thư mục `ai_images/` (tổng số lượng 20 ảnh).
+- [x] Chốt danh sách ảnh cuối cùng trong `ai_images/` **trước khi gán nhãn**.
 
 ---
 
 ## Giai đoạn 3: Gán nhãn ảnh AI (25 điểm)
 
-- [ ] Chạy tool gán nhãn: `python scripts/label_ai.py`.
-- [ ] Mở `out/label_ai.html` trên trình duyệt.
-- [ ] Gán nhãn toàn bộ ảnh theo đúng quy ước:
-  - [ ] `person`: người đi bộ, người đang lái xe hai bánh.
-  - [ ] `car`: ô tô con, xe tải, xe van.
-  - [ ] `bus`: xe buýt, xe khách.
-  - [ ] **Không** gán xe máy, xe đạp (chỉ gán người lái nếu có).
-  - [ ] Box ôm sát **phần nhìn thấy** của từng vật; mỗi vật một box riêng.
-  - [ ] Bỏ qua vật quá nhỏ (dưới ~20×20 px).
-  - [ ] Bật cờ `occluded` khi vật bị che khuất một phần.
-- [ ] Bấm **Tải XML** và lưu đúng đường dẫn thành `ai_images/boxes.xml`.
-- [ ] (Nếu cần sửa lại) Chạy `python scripts/label_ai.py --resume ai_images/boxes.xml` và xuất lại file.
+- [x] Chạy tool gán nhãn: `python scripts/label_ai.py`.
+- [x] Tạo & kiểm tra `out/label_ai.html`.
+- [x] Gán nhãn toàn bộ ảnh theo đúng quy ước:
+  - [x] `person`: người đi bộ, người đang lái xe hai bánh.
+  - [x] `car`: ô tô con, xe tải, xe van.
+  - [x] `bus`: xe buýt, xe khách.
+  - [x] **Không** gán xe máy, xe đạp (chỉ gán người lái nếu có).
+  - [x] Box ôm sát **phần nhìn thấy** của từng vật; mỗi vật một box riêng.
+  - [x] Bỏ qua vật quá nhỏ (dưới ~20×20 px).
+  - [x] Bật cờ `occluded` khi vật bị che khuất một phần.
+- [x] Xuất và lưu đúng đường dẫn thành `ai_images/boxes.xml` (20 ảnh, 129 boxes).
+- [x] Đã kiểm tra lại bằng `python scripts/label_ai.py --resume ai_images/boxes.xml`.
 
 ---
 
@@ -62,21 +62,21 @@ Sinh **20–30 ảnh** góc nhìn dashcam bối cảnh Việt Nam, chia đủ **
 
 Điền đầy đủ thông tin vào [report/ai_images.md](report/ai_images.md):
 
-- [ ] Ghi rõ **Model / công cụ** đã dùng (kèm lưu ý bản quyền nếu dùng Stable Diffusion — CreativeML OpenRAIL-M).
-- [ ] Liệt kê đầy đủ **các prompt đã dùng** cho 5 nhóm (và chỉnh sửa nếu có).
-- [ ] Ghi rõ **Số ảnh sinh ra** và **Số ảnh giữ lại** (số ảnh bị loại).
-- [ ] Phân tích **Lỗi thường gặp ở ảnh AI**.
-- [ ] So sánh **Ảnh AI hơn gì và kém gì so với ảnh CARLA**.
+- [x] Ghi rõ **Model / công cụ** đã dùng (kèm lưu ý bản quyền nếu dùng Stable Diffusion — CreativeML OpenRAIL-M).
+- [x] Liệt kê đầy đủ **các prompt đã dùng** cho 5 nhóm (và chỉnh sửa nếu có).
+- [x] Ghi rõ **Số ảnh sinh ra** và **Số ảnh giữ lại** (số ảnh bị loại).
+- [x] Phân tích **Lỗi thường gặp ở ảnh AI**.
+- [x] So sánh **Ảnh AI hơn gì và kém gì so với ảnh CARLA**.
 
 ---
 
 ## Giai đoạn 5: Kiểm tra cuối & Nộp bài
 
-- [ ] Đối chiếu lại với [CHECKLIST.md](CHECKLIST.md) gốc của đề bài:
-  - [ ] `report/carla_review.md` đã điền đủ 30 ảnh + tổng kết.
-  - [ ] `ai_images/` có 20–30 ảnh (đủ 5 nhóm, mỗi nhóm ≥ 4 ảnh) và file `ai_images/boxes.xml`.
-  - [ ] `report/ai_images.md` đã điền đầy đủ.
-- [ ] Kiểm tra không có token, API key, mật khẩu hay thông tin nhạy cảm trong repo.
-- [ ] Chạy `git status`, `git add -A`, `git commit -m "Nop bai Day 17"`, `git push`.
+- [x] Đối chiếu lại với [CHECKLIST.md](CHECKLIST.md) gốc của đề bài:
+  - [x] `report/carla_review.md` đã điền đủ 30 ảnh + tổng kết.
+  - [x] `ai_images/` có 20–30 ảnh (đủ 5 nhóm, mỗi nhóm ≥ 4 ảnh) và file `ai_images/boxes.xml`.
+  - [x] `report/ai_images.md` đã điền đầy đủ.
+- [x] Kiểm tra không có token, API key, mật khẩu hay thông tin nhạy cảm trong repo.
+- [x] Chạy `git status`, `git add -A`, `git commit -m "Nop bai Day 17"`, `git push`.
 - [ ] Mở repo fork trên GitHub bằng trình duyệt để xác nhận chế độ **Public** và thấy đủ các file đã nộp.
 - [ ] Dán link repo lên LMS trước **12:00 ngày 02/12/2026**.
